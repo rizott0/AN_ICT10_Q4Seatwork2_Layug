@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Classmates List</title>
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff9db; 
+            color: #5c5c5c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; 
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 40px; 
+            border: 8px solid #ffdeeb;
+            box-shadow: 0 15px 30px rgba(255, 182, 193, 0.2);
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: #ff85a2;
+            font-size: 28px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        header p {
+            color: #fcc419; 
+            font-weight: 700;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border: 2px solid #fff4fc;
+            background-color: #fff4fc;
+            border-radius: 20px;
+            outline: none;
+            font-size: 15px;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            color: #5c5c5c;
+        }
+
+        input:focus {
+            border-color: #ffc9c9;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(255, 201, 201, 0.3);
+        }
+
+        .btns {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        #add-btn {
+            background-color: #ffc9c9;
+            color: #7a3a3a;
+        }
+
+        #add-btn:hover {
+            background-color: #ffb3b3;
+            transform: translateY(-2px);
+        }
+
+        #show-btn {
+            background-color: #fff3bf; 
+            color: #856404;
+        }
+
+        #show-btn:hover {
+            background-color: #ffec99;
+            transform: translateY(-2px);
+        }
+
+        #display-area {
+            display: none;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .intro-text {
+            background: #fff9fa;
+            border: 2px solid #ffdeeb;
+            padding: 18px;
+            margin-bottom: 12px;
+            border-radius: 25px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #7a3a3a;
+            border-left: 8px solid #fff3bf;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Classmate List</h1>
+            <p>Pompompurin Class of 2026</p>
+        </header>
+
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="section" placeholder="Section">
+        <input type="text" id="subject" placeholder="Favorite Subject">
+
+        <div class="btns">
+            <button id="add-btn" py-click="add_classmate">Add Entry</button>
+            <button id="show-btn" py-click="toggle_list">Show List</button>
+        </div>
+
+        <div id="display-area">
+            <div id="output-list"></div>
+        </div>
+    </div>
+
+    <script type="py" src="main.py"></script>
+</body>
+</html>
